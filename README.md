@@ -9,6 +9,13 @@ A full-stack Airbnb clone application built with Node.js, Express, MongoDB, and 
 - **Authentication**: Secure login and signup using JWT.
 - **Responsive Design**: Mobile-friendly UI with Tailwind CSS.
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/desktop-view.png" alt="Desktop View" width="45%" style="margin-right: 10px;" />
+  <img src="assets/screenshots/mobile-view.png" alt="Mobile View" width="20%" />
+</p>
+
 ## Tech Stack
 
 - **Backend**: Node.js, Express.js
