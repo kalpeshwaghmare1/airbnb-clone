@@ -1,0 +1,115 @@
+<%- include('../partials/head') %>
+  </head>
+
+  <body class="bg-white">
+    <%- include('../partials/nav') %>
+
+      <main class="flex items-center justify-center min-h-[80vh] px-4 py-10">
+        <div class="w-full max-w-[500px] border border-gray-300 rounded-xl shadow-lg bg-white overflow-hidden">
+
+          <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-center relative bg-white">
+            <h1 class="font-bold text-lg">Sign up</h1>
+          </div>
+
+          <div class="p-6">
+            <form action="/signup" method="POST">
+              <%- include('../partials/errors') %>
+
+                <div
+                  class="border border-gray-400 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-black focus-within:border-black mb-4">
+                  <div class="relative border-b border-gray-400 bg-white">
+                    <input type="text" name="firstName" id="firstName" placeholder="Name"
+                      class="peer block w-full pt-6 pb-2 px-4 text-gray-900 placeholder-transparent focus:outline-none"
+                      value="<%= oldInput.firstName || '' %>" required>
+                    <label for="firstName"
+                      class="absolute left-4 top-2 text-xs text-gray-500 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-xs transition-all pointer-events-none">First
+                      Name</label>
+                  </div>
+                  <div class="relative border-b border-gray-400 bg-white">
+                    <input type="text" name="lastName" id="lastName" placeholder="Last Name"
+                      class="peer block w-full pt-6 pb-2 px-4 text-gray-900 placeholder-transparent focus:outline-none"
+                      value="<%= oldInput.lastName || '' %>">
+                    <label for="lastName"
+                      class="absolute left-4 top-2 text-xs text-gray-500 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-xs transition-all pointer-events-none">Last
+                      Name</label>
+                  </div>
+                  <div class="relative border-b border-gray-400 bg-white">
+                    <input type="email" name="email" id="email" placeholder="Email"
+                      class="peer block w-full pt-6 pb-2 px-4 text-gray-900 placeholder-transparent focus:outline-none"
+                      value="<%= oldInput.email || '' %>" required>
+                    <label for="email"
+                      class="absolute left-4 top-2 text-xs text-gray-500 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-xs transition-all pointer-events-none">Email</label>
+                  </div>
+                  <div class="relative border-b border-gray-400 bg-white">
+                    <input type="password" name="password" id="password" placeholder="Password"
+                      class="peer block w-full pt-6 pb-2 px-4 text-gray-900 placeholder-transparent focus:outline-none"
+                      required>
+                    <label for="password"
+                      class="absolute left-4 top-2 text-xs text-gray-500 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-xs transition-all pointer-events-none">Password</label>
+                  </div>
+                  <div class="relative bg-white">
+                    <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm Password"
+                      class="peer block w-full pt-6 pb-2 px-4 text-gray-900 placeholder-transparent focus:outline-none"
+                      required>
+                    <label for="confirmPassword"
+                      class="absolute left-4 top-2 text-xs text-gray-500 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-xs transition-all pointer-events-none">Confirm
+                      Password</label>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <p class="text-sm font-semibold mb-2">I want to be a:</p>
+                  <div class="flex gap-4">
+                    <label
+                      class="flex items-center gap-2 cursor-pointer border p-3 rounded-lg flex-1 hover:border-black transition <%= oldInput.userType === 'guest' ? 'bg-gray-50 border-black' : '' %>">
+                      <input type="radio" name="userType" value="guest"
+                        class="w-4 h-4 text-rose-500 focus:ring-rose-500" <%=oldInput.userType==='guest' ? 'checked'
+                        : '' %> required>
+                      <span>Guest</span>
+                    </label>
+                    <label
+                      class="flex items-center gap-2 cursor-pointer border p-3 rounded-lg flex-1 hover:border-black transition <%= oldInput.userType === 'host' ? 'bg-gray-50 border-black' : '' %>">
+                      <input type="radio" name="userType" value="host" class="w-4 h-4 text-rose-500 focus:ring-rose-500"
+                        <%=oldInput.userType==='host' ? 'checked' : '' %>>
+                      <span>Host</span>
+                    </label>
+                  </div>
+                </div>
+
+                <p class="text-xs text-gray-500 mb-6">
+                  By selecting <strong>Agree and continue</strong>, I agree to Airbnb's
+                  <a href="#" class="underline font-semibold text-blue-600">Terms of Service</a>,
+                  <a href="#" class="underline font-semibold text-blue-600">Payments Terms of Service</a> and
+                  <a href="#" class="underline font-semibold text-blue-600">Privacy Policy</a>.
+                </p>
+
+                <div class="flex items-start gap-2 mb-6">
+                  <input type="checkbox" name="terms" id="terms"
+                    class="mt-1 w-4 h-4 text-rose-500 rounded border-gray-300 focus:ring-rose-500" required>
+                  <label for="terms" class="text-xs text-gray-600">I agree to the terms and conditions.</label>
+                </div>
+
+                <button type="submit"
+                  class="w-full bg-gradient-to-r from-[#ff385c] to-[#bd1e59] text-white font-bold py-3.5 rounded-lg hover:opacity-95 transition text-md">
+                  Agree and continue
+                </button>
+            </form>
+
+            <div class="flex items-center my-6">
+              <div class="flex-1 h-px bg-gray-300"></div>
+              <span class="px-4 text-xs text-gray-500 font-semibold">or</span>
+              <div class="flex-1 h-px bg-gray-300"></div>
+            </div>
+
+            <a href="/login"
+              class="flex items-center justify-center w-full border border-gray-900 text-gray-800 font-semibold py-3 rounded-lg hover:bg-gray-50 transition mb-3 text-sm">
+              Already have an account? Login
+            </a>
+
+          </div>
+
+        </div>
+      </main>
+  </body>
+
+  </html>

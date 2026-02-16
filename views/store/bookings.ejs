@@ -1,0 +1,76 @@
+<%- include('../partials/head') %>
+  </head>
+
+  <body class="bg-white">
+    <%- include('../partials/nav') %>
+
+      <main class="max-w-[2520px] mx-auto xl:px-20 md:px-10 sm:px-2 px-4 pb-20 pt-8">
+
+        <div class="mb-8 border-b pb-4">
+          <h1 class="text-3xl font-bold text-gray-900">Trips</h1>
+          <p class="text-gray-500 mt-1">Upcoming reservations.</p>
+        </div>
+
+        <% if (bookings.length===0) { %>
+          <div class="py-10 border-b border-gray-200">
+            <h3 class="text-xl font-bold text-gray-800">No trips booked... yet!</h3>
+            <p class="text-gray-500 mt-2 mb-6">Time to dust off your bags and start planning your next adventure.</p>
+            <a href="/homes"
+              class="px-6 py-3 border border-gray-900 text-gray-900 rounded-lg font-semibold hover:bg-gray-50 transition">Start
+              searching</a>
+          </div>
+          <% } else { %>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <% bookings.forEach(booking=> { %>
+                <div class="flex flex-col gap-4">
+                  <!-- Booking Card -->
+                  <a href="/homes/<%= booking.home._id %>"
+                    class="block group relative overflow-hidden rounded-xl bg-gray-100 shadow-md hover:shadow-lg transition">
+                    <div class="aspect-[4/3] w-full relative">
+                      <% const photoPath=booking.home.photo ? booking.home.photo.replace(/\\/g, '/' ) : '' %>
+                        <img src="/<%= photoPath %>" alt="<%= booking.home.houseName %>"
+                          class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 bg-white">
+                      <h3 class="font-bold text-lg truncate">
+                        <%= booking.home.houseName %>
+                      </h3>
+                      <p class="text-gray-500 text-sm mb-2">
+                        <%= booking.home.location %>
+                      </p>
+
+                      <div class="flex items-center gap-4 mt-4 py-4 border-t border-gray-100">
+                        <div class="flex flex-col">
+                          <span class="text-[10px] font-bold uppercase text-gray-500">Check-in</span>
+                          <span class="text-sm font-semibold">
+                            <%= new Date(booking.checkIn).toLocaleDateString('en-IN', { month: 'short' , day: 'numeric'
+                              }) %>
+                          </span>
+                        </div>
+                        <div class="w-px h-8 bg-gray-200"></div>
+                        <div class="flex flex-col">
+                          <span class="text-[10px] font-bold uppercase text-gray-500">Check-out</span>
+                          <span class="text-sm font-semibold">
+                            <%= new Date(booking.checkOut).toLocaleDateString('en-IN', { month: 'short' , day: 'numeric'
+                              }) %>
+                          </span>
+                        </div>
+                      </div>
+
+                      <form action="/bookings/remove/<%= booking._id %>" method="POST" class="mt-2 text-center"
+                        onsubmit="return confirm('Are you sure you want to cancel this reservation?');">
+                        <button type="submit" class="text-rose-600 font-semibold text-sm hover:underline">
+                          Cancel Reservation
+                        </button>
+                      </form>
+                    </div>
+                  </a>
+                </div>
+                <% }) %>
+            </div>
+            <% } %>
+
+      </main>
+  </body>
+
+  </html>

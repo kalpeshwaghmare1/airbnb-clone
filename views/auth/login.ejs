@@ -1,0 +1,73 @@
+<%- include('../partials/head') %>
+  </head>
+
+  <body class="bg-white">
+    <%- include('../partials/nav') %>
+
+      <main class="flex items-center justify-center min-h-[80vh] px-4">
+        <div class="w-full max-w-[500px] border border-gray-300 rounded-xl shadow-lg bg-white overflow-hidden">
+
+          <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-center relative bg-white">
+            <!-- <button class="absolute left-6 text-gray-800 hover:bg-gray-100 p-2 rounded-full transition">&times;</button> -->
+            <h1 class="font-bold text-lg">Log in or sign up</h1>
+          </div>
+
+          <div class="p-6">
+            <h2 class="text-2xl font-semibold mb-6">Welcome to Airbnb</h2>
+
+            <form action="/login" method="POST">
+              <%- include('../partials/errors') %>
+
+                <% if (typeof flash !=='undefined' && flash) { %>
+                  <div class="mb-4 p-3 rounded-lg bg-rose-50 border border-rose-100 text-rose-600 text-sm">
+                    <%= flash.message %>
+                  </div>
+                  <% } %>
+
+                    <div
+                      class="border border-gray-400 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-black focus-within:border-black mb-4">
+                      <div class="relative border-b border-gray-400">
+                        <input type="email" name="email" placeholder="Data"
+                          class="peer block w-full pt-6 pb-2 px-4 text-gray-900 placeholder-transparent focus:outline-none"
+                          value="<%= oldInput.email ? oldInput.email : '' %>" id="email" required>
+                        <label for="email"
+                          class="absolute left-4 top-2 text-xs text-gray-500 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-xs transition-all pointer-events-none">Email</label>
+                      </div>
+                      <div class="relative">
+                        <input type="password" name="password" placeholder="Password"
+                          class="peer block w-full pt-6 pb-2 px-4 text-gray-900 placeholder-transparent focus:outline-none"
+                          id="password" required>
+                        <label for="password"
+                          class="absolute left-4 top-2 text-xs text-gray-500 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-xs transition-all pointer-events-none">Password</label>
+                      </div>
+                    </div>
+
+                    <p class="text-xs text-gray-500 mb-6">
+                      We’ll call or text you to confirm your number. Standard message and data rates apply. <a href="#"
+                        class="underline font-semibold">Privacy Policy</a>
+                    </p>
+
+                    <button type="submit"
+                      class="w-full bg-gradient-to-r from-[#ff385c] to-[#bd1e59] text-white font-bold py-3.5 rounded-lg hover:opacity-95 transition text-md">
+                      Continue
+                    </button>
+            </form>
+
+            <div class="flex items-center my-6">
+              <div class="flex-1 h-px bg-gray-300"></div>
+              <span class="px-4 text-xs text-gray-500 font-semibold">or</span>
+              <div class="flex-1 h-px bg-gray-300"></div>
+            </div>
+
+            <a href="/signup"
+              class="flex items-center justify-center w-full border border-gray-900 text-gray-800 font-semibold py-3 rounded-lg hover:bg-gray-50 transition mb-3 text-sm">
+              Create an account
+            </a>
+
+          </div>
+
+        </div>
+      </main>
+  </body>
+
+  </html>
