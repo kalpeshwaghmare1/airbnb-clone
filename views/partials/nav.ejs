@@ -16,7 +16,7 @@
       <!-- Search Bar -->
 
       <!-- Mobile Search Bar (Only visible on small screens) -->
-      <div onclick="toggleSearchModal()"
+      <div id="mobile-search-btn"
         class="md:hidden flex-1 border rounded-full shadow-sm hover:shadow-md transition cursor-pointer px-4 py-2 flex items-center gap-3 mx-2">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
           class="w-5 h-5 text-gray-800">
@@ -27,7 +27,7 @@
       </div>
 
       <!-- Desktop Search Bar -->
-      <div onclick="toggleSearchModal()"
+      <div id="desktop-search-btn"
         class="hidden md:block border-[1px] w-full md:w-auto py-2 rounded-full shadow-sm hover:shadow-md transition cursor-pointer">
         <div class="flex flex-row items-center justify-between">
           <div class="text-sm font-semibold px-6">Anywhere</div>
@@ -63,7 +63,7 @@
 
                   <div class="relative">
                     <!-- User Dropdown Trigger -->
-                    <div onclick="toggleUserMenu(event)" id="user-menu-btn"
+                    <div id="user-menu-btn"
                       class="p-4 md:py-1 md:px-2 border-[1px] border-neutral-200 flex flex-row items-center gap-3 rounded-full cursor-pointer hover:shadow-md transition">
                       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                         stroke="currentColor" class="w-5 h-5">
@@ -134,7 +134,7 @@
 <div id="search-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog"
   aria-modal="true">
   <!-- Background backdrop -->
-  <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" onclick="toggleSearchModal()"></div>
+  <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" id="search-modal-backdrop"></div>
 
   <div class="flex min-h-full items-start justify-center p-4 text-center sm:p-0">
     <!-- Modal panel -->
@@ -188,7 +188,7 @@
               </div>
 
               <div class="flex justify-end gap-3 mt-6">
-                <button type="button" onclick="toggleSearchModal()"
+                <button type="button" id="search-modal-cancel"
                   class="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">Cancel</button>
                 <button type="submit"
                   class="inline-flex justify-center rounded-md bg-rose-600 px-6 py-2 text-sm font-semibold text-white shadow-sm hover:bg-rose-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 flex items-center gap-2">
@@ -209,24 +209,46 @@
 </div>
 
 <script>
-  function toggleSearchModal() {
-    const modal = document.getElementById('search-modal');
-    modal.classList.toggle('hidden');
-  }
-
-  function toggleUserMenu(e) {
-    if (e) e.stopPropagation();
-    const menu = document.getElementById('user-menu');
-    menu.classList.toggle('hidden');
-  }
-
-  // Close menu when clicking outside
-  window.addEventListener('click', function (e) {
-    const menu = document.getElementById('user-menu');
-    const trigger = document.getElementById('user-menu-btn');
-    // If click is NOT inside menu AND NOT inside trigger, close it
-    if (menu && !menu.contains(e.target) && !trigger.contains(e.target)) {
-      menu.classList.add('hidden');
+  document.addEventListener('DOMContentLoaded', () => {
+    function toggleSearchModal() {
+      const modal = document.getElementById('search-modal');
+      modal.classList.toggle('hidden');
     }
+
+    function toggleUserMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('user-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Event Listeners for Search Modal
+    const searchBtns = [
+      document.getElementById('mobile-search-btn'),
+      document.getElementById('desktop-search-btn'),
+      document.getElementById('search-modal-backdrop'),
+      document.getElementById('search-modal-cancel')
+    ];
+
+    searchBtns.forEach(btn => {
+      if (btn) {
+        btn.addEventListener('click', toggleSearchModal);
+      }
+    });
+
+    // Event Listener for User Menu
+    const userMenuBtn = document.getElementById('user-menu-btn');
+    if (userMenuBtn) {
+      userMenuBtn.addEventListener('click', toggleUserMenu);
+    }
+
+    // Close menu when clicking outside
+    window.addEventListener('click', function (e) {
+      const menu = document.getElementById('user-menu');
+      const trigger = document.getElementById('user-menu-btn');
+      // If click is NOT inside menu AND NOT inside trigger, close it
+      if (menu && trigger && !menu.contains(e.target) && !trigger.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
   });
 </script>

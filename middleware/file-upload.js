@@ -1,13 +1,9 @@
 const multer = require("multer");
 
+const crypto = require("crypto");
+
 const randomString = (length) => {
-    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-    let result = '';
-    const charactersLength = characters.length;
-    for (let i = 0; i < length; i++) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
-    }
-    return result;
+    return crypto.randomBytes(length).toString('hex');
 };
 
 const fileFilter = (req, file, cb) => {

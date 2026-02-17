@@ -1,11 +1,23 @@
 // Core Configuration
-require("dotenv").config();
+const dotenv = require("dotenv");
+dotenv.config();
+
+// Critical ENV Check
+if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
+  console.error("CRITICAL ERROR: Missing MONGO_URI or JWT_SECRET environment variables.");
+  process.exit(1);
+}
+
 const path = require("path");
+const fs = require("fs");
 
 // External Module
 const express = require("express");
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
+const helmet = require("helmet");
+const compression = require("compression");
+const rateLimit = require("express-rate-limit");
 
 // Local Module
 const storeRouter = require("./routes/storeRouter");
@@ -18,7 +30,32 @@ const User = require("./models/user");
 // Note: We might need User model to populate req.user fully if needed, 
 // but for now JWT payload is efficient.
 
+
 const app = express();
+
+// Security Headers
+app.use(
+  helmet.contentSecurityPolicy({
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      imgSrc: ["'self'", "data:", "https://placehold.co"],
+    },
+  })
+);
+
+// Compression
+app.use(compression());
+
+// Rate Limiting
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 1000, // Limit each IP to 1000 requests per windowMs (Higher for demo/portfolio)
+  message: "Too many requests from this IP, please try again after 15 minutes"
+});
+app.use(limiter);
 
 app.set("view engine", "ejs");
 app.set("views", "views");
@@ -79,6 +116,9 @@ app.use("/host", hostRouter); // hostRouter will use is-auth middleware internal
 app.use(authRouter);
 
 app.use(errorController.pageNotFound);
+
+// Global Error Handler
+app.use(errorController.get500);
 
 const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI;
