@@ -1,5 +1,6 @@
 const Home = require("../models/home");
 const User = require("../models/user");
+const AppError = require("../utils/appError");
 
 exports.getIndex = async (req, res, next) => {
   const { location } = req.query;
@@ -13,8 +14,7 @@ exports.getIndex = async (req, res, next) => {
       currentPage: "index",
     });
   } catch (err) {
-    console.log(err);
-    res.redirect("/");
+    next(new AppError(err, 500));
   }
 };
 
@@ -30,8 +30,7 @@ exports.getHomes = async (req, res, next) => {
       currentPage: "Home",
     });
   } catch (err) {
-    console.log(err);
-    res.redirect("/");
+    next(new AppError(err, 500));
   }
 };
 
@@ -53,8 +52,7 @@ exports.getFavouriteList = async (req, res, next) => {
       currentPage: "favourites",
     });
   } catch (err) {
-    console.log(err);
-    res.redirect("/");
+    next(new AppError(err, 500));
   }
 };
 
@@ -62,22 +60,12 @@ exports.postAddToFavourite = async (req, res, next) => {
   const homeId = req.body.id;
   const userId = req.user._id;
   try {
-    const user = await User.findById(userId);
-    if (!user) {
-      return res.redirect("/login");
-    }
-    user.favouriteHomes = user.favouriteHomes || [];
-    const already = user.favouriteHomes.some(
-      (id) => id && id.toString() === homeId
-    );
-    if (!already) {
-      user.favouriteHomes.push(homeId);
-      await user.save();
-    }
+    await User.findByIdAndUpdate(userId, {
+      $addToSet: { favouriteHomes: homeId }
+    });
     res.redirect("/favourites");
   } catch (err) {
-    console.log(err);
-    res.redirect("/favourites");
+    next(new AppError(err, 500));
   }
 };
 
@@ -85,23 +73,12 @@ exports.postRemoveFromFavourite = async (req, res, next) => {
   const homeId = req.params.homeId;
   const userId = req.user._id;
   try {
-    const user = await User.findById(userId);
-    if (user) {
-      user.favouriteHomes = user.favouriteHomes || [];
-      const exists = user.favouriteHomes.some(
-        (id) => id && id.toString() === homeId
-      );
-      if (exists) {
-        user.favouriteHomes = user.favouriteHomes.filter(
-          (fav) => fav.toString() !== homeId
-        );
-        await user.save();
-      }
-    }
+    await User.findByIdAndUpdate(userId, {
+      $pull: { favouriteHomes: homeId }
+    });
     res.redirect("/favourites");
   } catch (err) {
-    console.log(err);
-    res.redirect("/favourites");
+    next(new AppError(err, 500));
   }
 };
 
@@ -110,8 +87,7 @@ exports.getHomeDetails = async (req, res, next) => {
   try {
     const home = await Home.findById(homeId);
     if (!home) {
-      console.log("Home not found");
-      return res.redirect("/homes");
+      return next(new AppError("Home not found", 404));
     }
     res.render("store/home-detail", {
       home: home,
@@ -119,8 +95,7 @@ exports.getHomeDetails = async (req, res, next) => {
       currentPage: "Home",
     });
   } catch (err) {
-    console.log(err);
-    res.redirect("/homes");
+    next(new AppError(err, 500));
   }
 };
 
@@ -131,19 +106,35 @@ exports.postBook = async (req, res, next) => {
   const userId = req.user._id;
 
   try {
+    const start = checkIn ? new Date(checkIn) : new Date();
+    const end = checkOut ? new Date(checkOut) : new Date(Date.now() + 86400000);
+
+    // Overlap Check
+    const existingBooking = await Booking.findOne({
+      home: homeId,
+      $or: [
+        { checkIn: { $lt: end }, checkOut: { $gt: start } }
+      ]
+    });
+
+    if (existingBooking) {
+      console.log("Double booking prevented!");
+      // ideally render with error message, for now redirect
+      return res.redirect("/homes/" + homeId + "?error=overlap");
+    }
+
     const booking = new Booking({
       user: userId,
       home: homeId,
-      checkIn: checkIn ? new Date(checkIn) : new Date(),
-      checkOut: checkOut ? new Date(checkOut) : new Date(Date.now() + 86400000),
+      checkIn: start,
+      checkOut: end,
       guests: guests || 1
     });
     await booking.save();
     console.log("Booking created!");
     res.redirect("/bookings");
   } catch (err) {
-    console.log(err);
-    res.redirect("/");
+    next(new AppError(err, 500));
   }
 };
 
@@ -156,8 +147,7 @@ exports.getBookings = async (req, res, next) => {
       currentPage: "bookings",
     });
   } catch (err) {
-    console.log(err);
-    res.redirect("/");
+    next(new AppError(err, 500));
   }
 };
 
@@ -167,7 +157,6 @@ exports.postRemoveBooking = async (req, res, next) => {
     await Booking.findByIdAndDelete(bookingId);
     res.redirect("/bookings");
   } catch (err) {
-    console.log(err);
-    res.redirect("/bookings");
+    next(new AppError(err, 500));
   }
 };

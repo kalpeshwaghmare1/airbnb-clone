@@ -29,9 +29,11 @@
         </div>
 
         <!-- Image Grid (Simplified to single image for now) -->
-        <div class="rounded-xl overflow-hidden aspect-video md:aspect-[3/1.5] relative bg-gray-200 mb-10">
+        <!-- Image Container (Natural Height) -->
+        <div class="mb-10 rounded-xl overflow-hidden shadow-lg bg-gray-100">
           <% const photoPath=home.photo ? home.photo.replace(/\\/g, '/' ) : '' %>
-            <img src="/<%= photoPath %>" alt="<%= home.houseName %>" class="w-full h-full object-cover">
+            <img src="/<%= photoPath %>" alt="<%= home.houseName %>"
+              class="w-full h-auto max-h-[80vh] object-contain mx-auto">
         </div>
 
         <!-- Content Grid -->

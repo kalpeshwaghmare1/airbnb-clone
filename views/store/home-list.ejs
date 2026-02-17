@@ -42,8 +42,7 @@
                       <!-- Best to replace backslashes. -->
                       <% const photoPath=home.photo ? home.photo.replace(/\\/g, '/' ) : '' %>
                         <img src="/<%= photoPath %>" alt="<%= home.houseName %>"
-                          class="object-cover h-full w-full group-hover:scale-105 transition duration-300"
-                          onerror="this.src='https://placehold.co/400x400?text=No+Image'">
+                          class="object-cover h-full w-full group-hover:scale-105 transition duration-300 home-img">
                         <div class="absolute top-3 right-3 text-white z-10">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="rgba(0,0,0,0.5)"
                             stroke="white" stroke-width="2"
@@ -76,7 +75,7 @@
                       </div>
                       <div class="mt-1 flex items-baseline gap-1 text-[15px]">
                         <span class="font-semibold text-gray-900 text-lg">₹<%= home.price.toLocaleString('en-IN') %>
-                            </span>
+                        </span>
                         <span class="font-light text-gray-500">night</span>
                       </div>
                     </div>
@@ -87,5 +86,17 @@
             </div>
       </main>
   </body>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Image Error Handling
+      const homeImgs = document.querySelectorAll('.home-img');
+      homeImgs.forEach(img => {
+        img.addEventListener('error', function () {
+          this.src = 'https://placehold.co/400x400?text=No+Image';
+        });
+      });
+    });
+  </script>
 
   </html>

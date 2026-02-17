@@ -18,7 +18,7 @@
                 <%= flash.message %>
               </span>
             </div>
-            <button onclick="this.parentElement.remove()" class="text-xl">&times;</button>
+            <button class="text-xl close-flash-btn">&times;</button>
           </div>
           <% } %>
 
@@ -43,7 +43,7 @@
                         <div class="relative overflow-hidden aspect-square rounded-xl bg-gray-200">
                           <img src="/<%= home.photo %>" alt="<%= home.houseName %>"
                             class="object-cover h-full w-full group-hover:scale-105 transition duration-300"
-                            onerror="this.src='https://placehold.co/400x400?text=No+Image'">
+                            class="object-cover h-full w-full group-hover:scale-105 transition duration-300 home-img">
                           <div class="absolute top-3 right-3 text-white z-10">
                             <!-- Favourite Heart (Visual only/Link wrapper needs handling) -->
                             <!-- We should probably wrap heart in a form or separate interaction -->
@@ -91,5 +91,25 @@
                 </div>
       </main>
   </body>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Flash Message Close
+      const closeFlashBtns = document.querySelectorAll('.close-flash-btn');
+      closeFlashBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          this.parentElement.remove();
+        });
+      });
+
+      // Image Error Handling
+      const homeImgs = document.querySelectorAll('.home-img');
+      homeImgs.forEach(img => {
+        img.addEventListener('error', function () {
+          this.src = 'https://placehold.co/400x400?text=No+Image';
+        });
+      });
+    });
+  </script>
 
   </html>
